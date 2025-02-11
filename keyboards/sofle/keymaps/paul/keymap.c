@@ -37,7 +37,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [_COLEMAK] = LAYOUT(
   KC_GRV,   KC_1,   KC_2,    KC_3,    KC_4,    KC_5,                      KC_6,    KC_7,    KC_8,    KC_9,    KC_0,  KC_BSPC,
-  KC_TAB,   KC_Q,   KC_W,    KC_F,    KC_P,    KC_J,                      KC_J,    KC_L,    KC_U,    KC_Y, KC_SCLN,  MT(MOD_LALT | MOD_LCTL, KC_DEL),
+  KC_TAB,   KC_Q,   KC_W,    KC_F,    KC_P,    KC_J,                      KC_J,    KC_L,    KC_U,    KC_Y, KC_SCLN,  MT(MOD_LALT | MOD_LCTL, KC_MINS),
   CTL_T(KC_ESC), KC_A, KC_R, LT(2, KC_S), LT(1, KC_T), KC_D,        KC_H,    LT(1, KC_N),    LT(2, KC_E),    KC_I,    KC_O,  KC_QUOT,
   KC_LSFT,  KC_Z,   KC_X,    KC_C,    KC_V,    KC_B, KC_MUTE,      XXXXXXX,KC_K,    KC_M, KC_COMM,  KC_DOT, KC_SLSH,  KC_RSFT,
                  MO(2), MO(1),KC_LALT, MT(MOD_LGUI, KC_BSPC), KC_SPC,        CTL_T(KC_ENT),  MT(MOD_RGUI, KC_DEL), KC_RALT, MO(1), MO(2)
