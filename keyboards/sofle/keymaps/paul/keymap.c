@@ -13,7 +13,9 @@ enum custom_keycodes {
     KC_PRVWD = QK_USER,
     KC_NXTWD,
     KC_LSTRT,
-    KC_LEND
+    KC_LEND,
+    MUSIC_VOL_UP,
+    MUSIC_VOL_DN
 };
 
 #define KC_COLEMAK PDF(_COLEMAK)
@@ -86,8 +88,26 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 };
 
+#if defined(ENCODER_MAP_ENABLE)
+const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
+    { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(MS_WHLU, MS_WHLD) },
+    { ENCODER_CCW_CW(MS_WHLL, MS_WHLR), ENCODER_CCW_CW(MS_WHLL, MS_WHLR) },
+    { ENCODER_CCW_CW(MUSIC_VOL_DN, MUSIC_VOL_UP), ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },
+};
+#endif
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
+        case MUSIC_VOL_DN:
+            if (record->event.pressed) {
+                SEND_STRING(SS_DOWN(X_LCTL) SS_DOWN(X_LALT) "-" SS_UP(X_LALT) SS_UP(X_LCTL));
+            }
+            break;
+        case MUSIC_VOL_UP:
+            if (record->event.pressed) {
+                SEND_STRING(SS_DOWN(X_LCTL) SS_DOWN(X_LALT) "=" SS_UP(X_LALT) SS_UP(X_LCTL));
+            }
+            break;
         case KC_PRVWD:
             if (record->event.pressed) {
                 if (keymap_config.swap_lctl_lgui) {
