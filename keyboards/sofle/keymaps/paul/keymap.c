@@ -190,20 +190,19 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 #ifdef OLED_ENABLE
 bool oled_task_user(void) {
     // Host Keyboard Layer Status
-    oled_write_P(PSTR("L: "), false);
 
     switch (get_highest_layer(layer_state)) {
         case _COLEMAK:
-            oled_write_P(PSTR("DEF\n"), false);
+            oled_write_P(PSTR(" DEF \n"), false);
             break;
         case _RAISE:
-            oled_write_P(PSTR("FN\n"), false);
+            oled_write_P(PSTR("<- ->\n"), false);
             break;
         case _LOWER:
-            oled_write_P(PSTR("CHAR\n"), false);
+            oled_write_P(PSTR("[{ }]\n"), true);
             break;
         default:
-            // Or use the write_ln shortcut over adding '\n' to the end of your string
+            // Or use the write_ln shortcut over adding '\n' to the end of your string---
             oled_write_ln_P(PSTR("Undefined"), false);
     }
 
