@@ -71,8 +71,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
  * | Tab  | Ins  | Pscr | Menu |      |      |                    |      | PWrd |  Up  | NWrd | DLine| Bspc |
  * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
- * | Ctrl/esc| LAt  | LCtl |LShift|   | Caps |-------.    ,-------|      | Left | Down | Right|  Del | Bspc |
- * |------+------+------+------+------+------|  MUTE  |    |       |------+------+------+------+------+------|
+ * |      | Caps | Left | Down | Right|      |-------.    ,-------|      | Left | Down | Right| Bspc | Del  |
+ * |------+------+------+------+------+------|  MUTE |    |       |------+------+------+------+------+------|
  * |Shift | Undo |  Cut | Copy | Paste|      |-------|    |-------|      | LStr |      | LEnd |      | Shift|
  * `-----------------------------------------/       /     \      \-----------------------------------------'
  *            | L2   | L1   | LALT | LGUI | /Space  /       \Enter \  | RGUI | RALT | L1   | L2   |
@@ -81,9 +81,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  */
 [_RAISE] = LAYOUT(
   KC_COLEMAK, _______ , _______ , _______ , _______ , _______,                   _______,  KC_MPRV,  KC_MPLY, KC_MNXT,  _______ ,_______,
-  _______,  KC_INS,  KC_PSCR,   KC_APP,  XXXXXXX, XXXXXXX,                       _______, KC_HOME,   KC_UP, KC_PGUP,C(KC_BSPC),  _______,
-  KC_CAPS, KC_LALT,  KC_LCTL,  KC_LSFT,  XXXXXXX, KC_CAPS,                       _______,  KC_LEFT,  KC_DOWN, KC_RGHT,  KC_DEL,  KC_BSPC,
-  _______, C(KC_Z), C(KC_X), C(KC_C), C(KC_V), XXXXXXX, _______,       _______,  XXXXXXX, KC_END,    XXXXXXX, KC_PGDN,  XXXXXXX, _______,
+  _______,  _______,  LSA(KC_UP),  _______,  _______, _______,                   _______, KC_HOME,   KC_UP, KC_PGUP, KC_BSPC,  _______,
+  KC_CAPS,  KC_CAPS, LSA(KC_LEFT),  LSA(KC_DOWN), LSA(KC_RGHT) , _______,       _______,  KC_LEFT,  KC_DOWN, KC_RGHT, KC_BSPC, KC_DEL,
+  _______, C(KC_Z), C(KC_X), C(KC_C), C(KC_V), _______, _______,       _______,  _______, KC_END,   _______, KC_PGDN,  _______, _______,
                     _______, _______, _______, _______, _______,       _______, _______, _______, _______, _______
 ),
 };
