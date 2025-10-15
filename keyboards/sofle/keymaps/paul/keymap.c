@@ -411,6 +411,22 @@ static void print_status_narrow(void) {
         oled_write_raw_P(blank, sizeof(blank));
     }
 
+    if (get_mods() & MOD_MASK_SHIFT) {
+        oled_set_cursor(0, 12);
+        oled_write_raw_P(shift, sizeof(shift));
+    } else {
+        oled_set_cursor(0, 12);
+        oled_write_raw_P(blank, sizeof(blank));
+    };
+
+     if (host_keyboard_led_state().caps_lock) {
+        oled_set_cursor(0, 14);
+        oled_write_raw_P(caps_lock, sizeof(caps_lock));
+    } else {
+        oled_set_cursor(0, 14);
+        oled_write_raw_P(blank, sizeof(blank));
+    };
+
     switch (get_highest_layer(layer_state)) {
         case _COLEMAK:
             oled_set_cursor(0,6);
