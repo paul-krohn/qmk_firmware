@@ -256,8 +256,69 @@ bool isSneaking = false;
 bool isJumping  = false;
 bool showedJump = true;
 
-/* logic */
-    /* Sit */
+static const char PROGMEM blank[] = {
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00,
+};
+
+static const char PROGMEM caps_lock[] = {
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x80, 0x80, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x08, 0x0C,
+    0x0A, 0xF1, 0x01, 0x00, 0x00, 0x01,
+    0xF3, 0x0A, 0x0C, 0x08, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0xCF, 0x48, 0x48, 0x48,
+    0x48, 0xCF, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00,
+};
+
+static const char PROGMEM control[] = {
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0xC0, 0xE0, 0x80, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0xC0, 0xF0, 0x3C, 0x0F,
+    0x03, 0x01, 0x07, 0x1E, 0x78, 0xE0,
+    0x80, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x03, 0x03, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x01, 0x03,
+    0x02, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00,
+};
+
+static const char PROGMEM gui[] = {
+    0x00, 0x18, 0x24, 0x24, 0xF8, 0x20,
+    0x20, 0xFC, 0x24, 0x34, 0x18, 0x00,
+    0x00, 0x06, 0x09, 0x09, 0x07, 0x01,
+    0x01, 0x07, 0x09, 0x0D, 0x06, 0x00,
+};
+
+
+static const char PROGMEM option[] = {
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x02, 0x02, 0x02, 0x06, 0x0C, 0x18,
+    0x30, 0x60, 0xC0, 0xC2, 0xC2, 0xC2,
+    0x00, 0x00,
+};
+
 static const char PROGMEM layer_logo[3][LAYER_LOGO_SIZE] = {
     {
         0x00, 0x00, 0x00, 0x80, 0xC0, 0x60,
@@ -438,62 +499,6 @@ static const char PROGMEM layer_logo[3][LAYER_LOGO_SIZE] = {
         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x02, 0x03, 0x02, 0x02, 0x16, 0x0a, 0x02, 0x02, 0x02,
         0x16, 0x0a, 0x02, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                                                      }};
-    static void render_bmo(int bmo_X, int bmo_Y) {
-
-    /* animation */
-    void animate_bmo(void) {
-        /* jump */
-        if (isJumping || !showedJump) {
-            /* clear */
-            oled_set_cursor(bmo_X, bmo_Y + 2);
-            oled_write("     ", false);
-
-            oled_set_cursor(bmo_X, bmo_Y - 1);
-
-            showedJump = true;
-        } else {
-            /* clear */
-            oled_set_cursor(bmo_X, bmo_Y - 1);
-            oled_write("     ", false);
-
-            oled_set_cursor(bmo_X, bmo_Y);
-        }
-
-        /* switch frame */
-        current_frame = (current_frame + 1) % 2;
-
-        /* current status */
-        if (led_usb_state.caps_lock) {
-            oled_write_raw_P(bark[abs(1 - current_frame)], ANIM_SIZE);
-
-        } else if (isSneaking) {
-            oled_write_raw_P(sneak[abs(1 - current_frame)], ANIM_SIZE);
-
-        } else if (current_wpm <= MIN_WALK_SPEED) {
-            oled_write_raw_P(sit[abs(1 - current_frame)], ANIM_SIZE);
-
-        } else if (current_wpm <= MIN_RUN_SPEED) {
-            oled_write_raw_P(walk[abs(1 - current_frame)], ANIM_SIZE);
-
-        } else {
-            oled_write_raw_P(run[abs(1 - current_frame)], ANIM_SIZE);
-        }
-    }
-
-    /* animation timer */
-    if (timer_elapsed32(anim_timer) > ANIM_FRAME_DURATION) {
-        anim_timer = timer_read32();
-        animate_bmo();
-    }
-
-    /* this fixes the screen on and off bug */
-    if (current_wpm > 0) {
-        oled_on();
-        anim_sleep = timer_read32();
-    } else if (timer_elapsed32(anim_sleep) > OLED_TIMEOUT) {
-        oled_off();
-    }
-}
 
 /* KEYBOARD PET END */
 
@@ -510,30 +515,41 @@ static void print_status_narrow(void) {
     //     oled_on();
     // }
 
+    if (get_mods() & MOD_MASK_GUI) {
+        oled_set_cursor(0, 0);
+        oled_write_raw_P(gui, sizeof(gui));
+    } else {
+        oled_set_cursor(0, 0);
+        oled_write_raw_P(blank, sizeof(blank));
+    }
+
+    if (get_mods() & MOD_MASK_CTRL) {
+        oled_set_cursor(0, 2);
+        oled_write_raw_P(control, sizeof(control));
+    } else {
+        oled_set_cursor(0, 2);
+        oled_write_raw_P(blank, sizeof(blank));
+    }
+
+    if (get_mods() & MOD_MASK_ALT) {
+        oled_set_cursor(0, 4);
+        oled_write_raw_P(option, sizeof(option));
+    } else {
+        oled_set_cursor(0, 4);
+        oled_write_raw_P(blank, sizeof(blank));
+    }
+
     switch (get_highest_layer(layer_state)) {
         case _COLEMAK:
-            oled_set_cursor(0,0);
-            oled_write("ONE", false);
-            oled_set_cursor(0,2);
-            oled_write("two", false);
-            oled_set_cursor(0,4);
+            oled_set_cursor(0,6);
             oled_write_raw_P(layer_logo[0], LAYER_LOGO_SIZE);
             break;
         case _LOWER:
-            oled_set_cursor(0,0);
-            oled_write("one", false);
-            oled_set_cursor(0,2);
-            oled_write("TWO", false);
-            oled_set_cursor(0,4);
+            oled_set_cursor(0,6);
             oled_write_raw_P(layer_logo[1], LAYER_LOGO_SIZE);
             break;
         case _RAISE:
-            oled_set_cursor(0,0);
-            oled_write("one", false);
-            oled_set_cursor(0,2);
-            oled_write("two", false);
-            oled_set_cursor(0,4);
-            // oled_write("THREE", false);
+            oled_set_cursor(0,6);
             oled_write_raw_P(layer_logo[2], LAYER_LOGO_SIZE);
             break;
         default:
@@ -544,7 +560,7 @@ static void print_status_narrow(void) {
 
     /* KEYBOARD PET RENDER START */
 
-    render_bmo(0, 13);
+    // render_bmo(0, 13);
 
     /* KEYBOARD PET RENDER END */
 }
