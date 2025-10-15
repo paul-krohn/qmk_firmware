@@ -33,9 +33,9 @@ Then upload the image [here](https://joric.github.io/qle/) and copy the text box
 
 ## Generating meta key images
 ```shell
-magick -background black -fill white -font 'Apple-Symbols' -pointsize 72  label:⌘  -scale 16x16 -depth 1 command.png
-magick -background black -fill white -font 'Apple-Symbols' -pointsize 72  label:⌥  -scale 32x32 -depth 1 option.png
-magick -background black -fill white -font 'Apple-Symbols' -pointsize 72  label:⌃  -scale 32x32 -depth 1 control.png
+magick -background black -fill white -font 'Apple-Symbols' -pointsize 18 -gravity west label:⌘ -gravity center -depth 1 -extent 32x16 command.png
+magick -background black -fill white -font 'Apple-Symbols' -pointsize 18 -gravity west label:⌥ -gravity center -depth 1 -extent 32x16 option.png
+magick -background black -fill white -font 'Apple-Symbols' -pointsize 18 -gravity west label:⌃ -gravity center -depth 1 -extent 32x16 control.png
 magick -background black -fill white -font 'Apple-Symbols' -pointsize 72  label:⇧  -scale 32x32 -depth 1 shift.png
 magick -background black -fill white -font 'Apple-Symbols' -pointsize 72  label:⇪  -scale 32x32 -depth 1 caps_lock.png
 ```
