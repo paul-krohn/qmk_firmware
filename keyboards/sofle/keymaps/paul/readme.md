@@ -22,3 +22,20 @@ qmk config user.keyboard=sofle
 qmk compile -km paul
 qmk flash sofle_rev1_paul.hex # double-press the reset button
 ```
+
+## Generating layer images
+```shell
+magick -background black -fill white -font 'Hiragino-Sans-W6' -pointsize 72  label:③  -scale 32x32 -depth 1 three_logo.png
+magick -background black -fill white -font 'Hiragino-Sans-W6' -pointsize 72  label:②  -scale 32x32 -depth 1 two_logo.png
+magick -background black -fill white -font 'Hiragino-Sans-W6' -pointsize 72  label:①  -scale 32x32 -depth 1 one_logo.png
+```
+Then upload the image [here](https://joric.github.io/qle/) and copy the text box into `PROGMEM layer_logo`.
+
+## Generating meta key images
+```shell
+magick -background black -fill white -font 'Apple-Symbols' -pointsize 72  label:⌘  -scale 16x16 -depth 1 command.png
+magick -background black -fill white -font 'Apple-Symbols' -pointsize 72  label:⌥  -scale 32x32 -depth 1 option.png
+magick -background black -fill white -font 'Apple-Symbols' -pointsize 72  label:⌃  -scale 32x32 -depth 1 control.png
+magick -background black -fill white -font 'Apple-Symbols' -pointsize 72  label:⇧  -scale 32x32 -depth 1 shift.png
+magick -background black -fill white -font 'Apple-Symbols' -pointsize 72  label:⇪  -scale 32x32 -depth 1 caps_lock.png
+```
