@@ -32,10 +32,15 @@ magick -background black -fill white -font 'Hiragino-Sans-W6' -pointsize 72  lab
 Then upload the image [here](https://joric.github.io/qle/) and copy the text box into `PROGMEM layer_logo`.
 
 ## Generating meta key images
+Command, option and control were pretty easy:
 ```shell
 magick -background black -fill white -font 'Apple-Symbols' -pointsize 18 -gravity west label:⌘ -gravity center -depth 1 -extent 32x16 command.png
 magick -background black -fill white -font 'Apple-Symbols' -pointsize 18 -gravity west label:⌥ -gravity center -depth 1 -extent 32x16 option.png
 magick -background black -fill white -font 'Apple-Symbols' -pointsize 18 -gravity west label:⌃ -gravity center -depth 1 -extent 32x16 control.png
-magick -background black -fill white -font 'Apple-Symbols' -pointsize 72  label:⇧  -scale 32x32 -depth 1 shift.png
-magick -background black -fill white -font 'Apple-Symbols' -pointsize 72  label:⇪  -scale 32x32 -depth 1 caps_lock.png
 ```
+You might think shift and caps lock would be similar, but with both Apple-Symbols and Hiragino-Sans, these commands generate a blank rectangle:
+```shell
+magick -background black -fill white -font 'Apple-Symbols' -pointsize 18 -gravity west label:⇧ -gravity center -depth 1 -extent 32x16 shift.png
+magick -background black -fill white -font 'Apple-Symbols' -pointsize 18 -gravity west label:⇪ -gravity center -depth 1 -extent 32x16 caps_lock.png
+```
+So I hand-drew them in [Paintbrush](https://paintbrush.sourceforge.io). I also touched up command/gui to make it more symmetrical.

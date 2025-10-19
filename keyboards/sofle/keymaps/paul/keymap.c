@@ -453,8 +453,9 @@ bool oled_task_user(void) {
     /* KEYBOARD PET VARIABLES START */
 
     led_usb_state = host_keyboard_led_state();
-
-    print_status_narrow();
+    if (is_keyboard_master()) {
+        print_status_narrow();
+    }
     return false;
 }
 
