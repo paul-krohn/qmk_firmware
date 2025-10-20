@@ -1,12 +1,14 @@
 // Copyright 2023 QMK
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include QMK_KEYBOARD_H
+#include "rgb_matrix_types.h"
 
 enum sofle_layers {
     /* _M_XYZ = Mac Os, _W_XYZ = Win/Linux */
     _COLEMAK,
     _LOWER,
     _RAISE,
+    _ADJUST
 };
 
 enum custom_keycodes {
@@ -80,19 +82,30 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  *            `----------------------------------'           '------''---------------------------'
  */
 [_RAISE] = LAYOUT(
-  KC_COLEMAK, _______ , _______ , _______ , _______ , _______,                   _______,  KC_MPRV,  KC_MPLY, KC_MNXT,  _______ ,_______,
-  _______,  _______,  LSA(KC_UP),  _______,  _______, _______,                   _______, KC_HOME,   KC_UP, KC_PGUP, KC_BSPC,  _______,
+  KC_COLEMAK, QK_RGB_MATRIX_TOGGLE, QK_RGB_MATRIX_MODE_NEXT, QK_RGB_MATRIX_MODE_PREVIOUS, QK_RGB_MATRIX_HUE_UP, QK_RGB_MATRIX_HUE_DOWN,                   _______,  KC_MPRV,  KC_MPLY, KC_MNXT,  _______ ,_______,
+  _______,  QK_RGB_MATRIX_MODE_NEXT,  QK_RGB_MATRIX_MODE_PREVIOUS,  QK_RGB_MATRIX_VALUE_UP,  QK_RGB_MATRIX_VALUE_DOWN, _______,                   _______, KC_HOME,   KC_UP, KC_PGUP, KC_BSPC,  _______,
   KC_CAPS,  KC_CAPS, LSA(KC_LEFT),  LSA(KC_DOWN), LSA(KC_RGHT) , _______,       _______,  KC_LEFT,  KC_DOWN, KC_RGHT, KC_BSPC, KC_DEL,
   _______, C(KC_Z), C(KC_X), C(KC_C), C(KC_V), _______, _______,       _______,  _______, KC_END,   _______, KC_PGDN,  _______, _______,
                     _______, _______, _______, _______, _______,       _______, _______, _______, _______, _______
+),
+/* ADJUST
+ * Layer for RGB control
+ */
+[_ADJUST] = LAYOUT(
+  _______,  _______,  _______,  _______,  _______,  _______,                     _______,  _______,  _______,  _______,  _______,  _______,
+  _______,  _______,  _______,  _______,  _______,  _______,                     _______,  _______,  _______,  _______,  _______,  _______,
+  _______,  _______,  _______,  _______,  _______,  _______,                     _______,  _______,  _______,  _______,  _______,  _______,
+  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______, _______,  _______,  _______,  _______,  _______,  _______,
+                      _______,  _______,  _______,  _______,  _______,  _______, _______,  _______,  _______,  _______
 ),
 };
 
 #if defined(ENCODER_MAP_ENABLE)
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
-    [0] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(MS_WHLU, MS_WHLD) },
-    [1] = { ENCODER_CCW_CW(MS_WHLL, MS_WHLR), ENCODER_CCW_CW(MS_WHLL, MS_WHLR) },
-    [2] = { ENCODER_CCW_CW(MUSIC_VOL_DN, MUSIC_VOL_UP), ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },
+    [_COLEMAK] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(MS_WHLU, MS_WHLD) },
+    [_LOWER] = { ENCODER_CCW_CW(MS_WHLL, MS_WHLR), ENCODER_CCW_CW(MS_WHLL, MS_WHLR) },
+    [_RAISE] = { ENCODER_CCW_CW(MUSIC_VOL_DN, MUSIC_VOL_UP), ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },
+    [_ADJUST] = { ENCODER_CCW_CW(QK_RGB_MATRIX_VALUE_DOWN, QK_RGB_MATRIX_VALUE_UP), ENCODER_CCW_CW(QK_RGB_MATRIX_MODE_PREVIOUS, QK_RGB_MATRIX_MODE_NEXT) },
 };
 #endif
 
