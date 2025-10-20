@@ -44,7 +44,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   KC_TAB,   KC_Q,   KC_W,    KC_F,    KC_P,    KC_G,                      KC_J,    KC_L,    KC_U,    KC_Y, KC_SCLN,  MT(MOD_LALT | MOD_LCTL, KC_MINS),
   CTL_T(KC_ESC), MT(MOD_LSFT, KC_A), KC_R, LT(2, KC_S), LT(1, KC_T), KC_D,        KC_H,    LT(1, KC_N),    LT(2, KC_E),    KC_I, MT(MOD_RSFT, KC_O),  KC_QUOT,
   KC_LSFT,  KC_Z,   KC_X,    KC_C,    KC_V,    KC_B, KC_MUTE,      XXXXXXX,KC_K,    KC_M, KC_COMM,  KC_DOT, KC_SLSH,  KC_RSFT,
-            LT(2, KC_LEFT), LT(1, KC_RIGHT), KC_LALT, MT(MOD_LGUI, KC_BSPC), KC_SPC,        CTL_T(KC_ENT),  MT(MOD_RGUI, KC_SPC), KC_RALT, LT(1, KC_UP), LT(2, KC_DOWN)
+            LT(2, KC_LEFT), LT(1, KC_RIGHT), KC_LALT, MT(MOD_LGUI, KC_BSPC), KC_SPC,        CTL_T(KC_ENT),  MT(MOD_RGUI, KC_SPC), KC_RALT, LT(1, KC_UP), LT(_ADJUST, KC_DOWN)
 ),
 /* LOWER
  * ,-----------------------------------------.                    ,-----------------------------------------.
@@ -82,8 +82,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  *            `----------------------------------'           '------''---------------------------'
  */
 [_RAISE] = LAYOUT(
-  KC_COLEMAK, QK_RGB_MATRIX_TOGGLE, QK_RGB_MATRIX_MODE_NEXT, QK_RGB_MATRIX_MODE_PREVIOUS, QK_RGB_MATRIX_HUE_UP, QK_RGB_MATRIX_HUE_DOWN,                   _______,  KC_MPRV,  KC_MPLY, KC_MNXT,  _______ ,_______,
-  _______,  QK_RGB_MATRIX_MODE_NEXT,  QK_RGB_MATRIX_MODE_PREVIOUS,  QK_RGB_MATRIX_VALUE_UP,  QK_RGB_MATRIX_VALUE_DOWN, _______,                   _______, KC_HOME,   KC_UP, KC_PGUP, KC_BSPC,  _______,
+  KC_COLEMAK, _______, _______, _______, _______, _______,                   _______,  KC_MPRV,  KC_MPLY, KC_MNXT,  _______ ,_______,
+  _______,  _______,  _______,  _______,  _______, _______,                   _______, KC_HOME,   KC_UP, KC_PGUP, KC_BSPC,  _______,
   KC_CAPS,  KC_CAPS, LSA(KC_LEFT),  LSA(KC_DOWN), LSA(KC_RGHT) , _______,       _______,  KC_LEFT,  KC_DOWN, KC_RGHT, KC_BSPC, KC_DEL,
   _______, C(KC_Z), C(KC_X), C(KC_C), C(KC_V), _______, _______,       _______,  _______, KC_END,   _______, KC_PGDN,  _______, _______,
                     _______, _______, _______, _______, _______,       _______, _______, _______, _______, _______
@@ -92,11 +92,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * Layer for RGB control
  */
 [_ADJUST] = LAYOUT(
-  _______,  _______,  _______,  _______,  _______,  _______,                     _______,  _______,  _______,  _______,  _______,  _______,
-  _______,  _______,  _______,  _______,  _______,  _______,                     _______,  _______,  _______,  _______,  _______,  _______,
-  _______,  _______,  _______,  _______,  _______,  _______,                     _______,  _______,  _______,  _______,  _______,  _______,
-  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______, _______,  _______,  _______,  _______,  _______,  _______,
-                      _______,  _______,  _______,  _______,  _______,  _______, _______,  _______,  _______,  _______
+  QK_BOOT,  QK_RGB_MATRIX_TOGGLE,  QK_RGB_MATRIX_MODE_NEXT,  QK_RGB_MATRIX_MODE_PREVIOUS,  QK_RGB_MATRIX_HUE_UP,  QK_RGB_MATRIX_HUE_DOWN,   _______,  _______,  _______,  _______,  _______,  _______,
+  _______,  QK_RGB_MATRIX_SPEED_UP,  QK_RGB_MATRIX_SPEED_DOWN,  QK_RGB_MATRIX_VALUE_UP,  QK_RGB_MATRIX_VALUE_DOWN,  _______,                     _______,  _______,  _______,  _______,  _______,  _______,
+  _______,  QK_RGB_MATRIX_SPEED_UP, QK_RGB_MATRIX_SPEED_DOWN,  _______,  _______,  _______,                     _______,  _______,  _______,  _______,  _______,  _______,
+  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,  _______,  _______,  _______,  _______,  _______,
+                      _______,  _______,  _______,  _______,  _______,  _______,    _______,  _______,  _______,  _______
 ),
 };
 
