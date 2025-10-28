@@ -472,4 +472,10 @@ bool oled_task_user(void) {
     return false;
 }
 
+void keyboard_post_init_user(void) {
+  rgblight_enable_noeeprom();
+  // set the default color to a pale white
+  rgblight_sethsv_noeeprom(44, 100, 40);
+}
+
 #endif
