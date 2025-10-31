@@ -41,6 +41,6 @@ magick -background black -fill white -font 'Apple-Symbols' -pointsize 18 -gravit
 You might think shift and caps lock would be similar, but with both Apple-Symbols and Hiragino-Sans, these commands generate a blank rectangle:
 ```shell
 magick -background black -fill white -font 'Apple-Symbols' -pointsize 18 -gravity west label:⇧ -gravity center -depth 1 -extent 32x16 shift.png
-magick -background black -fill white -font 'Apple-Symbols' -pointsize 18 -gravity west label:⇪ -gravity center -depth 1 -extent 32x16 caps_lock.png
+magick -background black -fill white -font 'Apple-Symbols' -pointsize 18 -gravity west label:⇪ -gravity center -depth 1 -extent 32x32 caps_lock.png
 ```
 So I hand-drew them in [Paintbrush](https://paintbrush.sourceforge.io). I also touched up command/gui to make it more symmetrical.
