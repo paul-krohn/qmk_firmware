@@ -179,6 +179,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 // started with these instructions: https://docs.qmk.fm/features/oled_driver
 #ifdef OLED_ENABLE
 
+#   define LAYER_LOGO_SIZE     128  // number of bytes in my layer logo images (32x32 pixels / 8 bits per byte)
+
 led_t led_usb_state;
 
 /*
