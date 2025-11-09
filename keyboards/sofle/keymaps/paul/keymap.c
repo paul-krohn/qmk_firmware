@@ -179,31 +179,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 // started with these instructions: https://docs.qmk.fm/features/oled_driver
 #ifdef OLED_ENABLE
 
-/* KEYBOARD PET START */
-
-/* settings */
-#    define MIN_WALK_SPEED      10
-#    define MIN_RUN_SPEED       40
-
-/* advanced settings */
-#    define ANIM_FRAME_DURATION 500  // how long each frame lasts in ms
-#    define ANIM_SIZE           96   // number of bytes in array. If you change sprites, minimize for adequate firmware size. max is 1024
-#    define LAYER_LOGO_SIZE     128  // number of bytes in array. If you change sprites, minimize for adequate firmware size. max is 1024
-
-/* timers */
-uint32_t anim_timer = 0;
-uint32_t anim_sleep = 0;
-
-/* current frame */
-uint8_t current_frame = 0;
-
-/* status variables */
-int   current_wpm = 0;
 led_t led_usb_state;
 
-bool isSneaking = false;
-bool isJumping  = false;
-bool showedJump = true;
+/*
+    OLED display images for modifier keys
+*/
 
 static const char PROGMEM blank[] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -375,12 +355,6 @@ static const char PROGMEM layer_logo[3][LAYER_LOGO_SIZE] = {
 
 static void print_status_narrow(void) {
     // TODO: sort out sleeping the display
-    // anim_sleep = timer_read32();
-    // if (timer_elapsed32(anim_sleep) > OLED_TIMEOUT) {
-    //     oled_off();
-    // } else {
-    //     oled_on();
-    // }
 
     if (get_mods() & MOD_MASK_GUI) {
         oled_set_cursor(0, 0);
@@ -440,7 +414,6 @@ static void print_status_narrow(void) {
 oled_rotation_t oled_init_user(oled_rotation_t rotation) { return OLED_ROTATION_270; }
 
 bool oled_task_user(void) {
-    /* KEYBOARD PET VARIABLES START */
 
     led_usb_state = host_keyboard_led_state();
     if (is_keyboard_master()) {
