@@ -1,7 +1,8 @@
 // Copyright 2023 QMK
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include QMK_KEYBOARD_H
-#include "rgb_matrix_types.h"
+// uncomment for debug output
+// #include "print.h"
 
 enum sofle_layers {
     /* _M_XYZ = Mac Os, _W_XYZ = Win/Linux */
@@ -99,6 +100,60 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                       _______,  _______,  _______,  _______,  _______,  _______,    _______,  _______,  _______,  _______
 ),
 };
+
+bool rgb_matrix_indicators_user(void) {
+    static bool caps_lock_on = false;
+
+    if (host_keyboard_led_state().caps_lock) {
+        if (!caps_lock_on) {
+            // Only print when Caps Lock is first engaged
+            dprintf("\nLED Matrix Map (NO_LED=255):\n\n");
+            caps_lock_on = true;
+        }
+
+        // Get current color and calculate opposite hue
+        hsv_t current = rgb_matrix_get_hsv();
+        uint8_t opposite_hue = (current.h + 128) % 256;
+
+        // Convert to RGB
+        hsv_t hsv = {opposite_hue, current.s, current.v};
+        RGB rgb = hsv_to_rgb(hsv);
+
+        // Loop through the matrix rows and columns
+        for (uint8_t row = 0; row < MATRIX_ROWS; row++) {
+            for (uint8_t col = 0; col < MATRIX_COLS; col++) {
+
+                uint8_t led_index = g_led_config.matrix_co[row][col];
+
+                // Skip invalid LED positions
+                if (led_index == NO_LED || led_index == 255) {
+                    continue;
+                }
+
+                // uncomment to print matrix map line by line
+                /*
+                if (col == 0) {
+                    dprintf("\nrow %d: ", row);
+                }
+                dprintf("%3d ", led_index);
+                */
+                // Test specific LED positions based on the matrix coordinates from info.json
+                // First half (left side)
+                // Letter key coordinates from matrix mapping in info.json <- profoundly mis-read by ai somehow
+                if ((row == 5 && (col > 0 && col <= 5)) ||    // Row 1
+                    (row == 6 && (col > 0 && col <= 5)) ||    // Row 2
+                    (row == 7 && (col > 0 && col <= 5))) {    // Row 3
+                    rgb_matrix_set_color(led_index, rgb.r, rgb.g, rgb.b);
+                    // dprintf("Setting letter row LED %d (row %d, col %d)\n", led_index, row, col);
+                    break;
+                }
+            }
+        }
+    } else {
+        caps_lock_on = false;  // Reset when Caps Lock is disengaged
+    }
+    return false;  // Allow the rest of the effects to run
+}
 
 #if defined(ENCODER_MAP_ENABLE)
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
@@ -473,6 +528,10 @@ bool oled_task_user(void) {
 }
 
 void keyboard_post_init_user(void) {
+    /* uncomment for debug output */
+    // debug_enable=true;
+    // debug_matrix=true;
+    // debug_keyboard=true;
   rgblight_enable_noeeprom();
   // set the default color to a pale white
   rgblight_sethsv_noeeprom(44, 100, 40);

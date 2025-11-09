@@ -3,6 +3,10 @@
 
 #pragma once
 
+// Enable debugging output
+// #define DEBUG_MATRIX_SCAN_RATE
+// #define DEBUG_KEYBOARD
+
 #define TRI_LAYER_LOWER_LAYER 2
 #define TRI_LAYER_UPPER_LAYER 3
 #define TRI_LAYER_ADJUST_LAYER 4
@@ -20,4 +24,7 @@
 #    define RGB_DISABLE_WHEN_USB_SUSPENDED
 #    define ENABLE_RGB_MATRIX_SOLID_COLOR
 #    define ENABLE_RGB_MATRIX_BREATHING
+
+// enable access to per-LED indicator hook
+#    define RGB_MATRIX_KEYPRESSES
 #endif
