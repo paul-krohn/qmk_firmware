@@ -13,7 +13,7 @@ enum sofle_layers {
 };
 
 enum custom_keycodes {
-    MUSIC_VOL_UP,
+    MUSIC_VOL_UP = SAFE_RANGE,
     MUSIC_VOL_DN
 };
 
